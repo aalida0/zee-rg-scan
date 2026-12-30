@@ -1,6 +1,6 @@
-# zee-scan
+# zee-rg-scan
 
-A C program that scans the parameter space of the **Zee model** of neutrino masses. For each parameter point it computes
+A C program that scans the parameter space of the **Zee model** of neutrino masses. For each parameter point, it computes
 
 - the neutrino masses and mixings, and the Yukawa couplings that reproduce the oscillation data (NuFIT 7.0),
 - charged-lepton flavour violation: `mu -> e gamma`, `mu -> 3e`, `mu-e` conversion in gold and aluminium, `tau -> l gamma`, `tau -> 3l`, `h -> l l'`,
@@ -93,10 +93,12 @@ The benchmark points contain the smallest chi2 of each ordering, so they can rep
 
 The random numbers depend only on the chunk number, so a chunk gives the same result on every machine. The paper uses 500 chunks with 5000 sets per ordering. That scan was made with an earlier version of this code. Details of the optimiser input have changed since then, so a new scan gives slightly different optimised quartics. The published table contains the points of that scan, evaluated again after these changes.
 
-For each chunk the program writes
+For each chunk, the program writes
 
 - `chunk_<k>.csv`: all points with a consistency scale of at least 10^12 GeV. The last column, `fail`, lists the constraints that a point violates. It is empty if all are satisfied.
 - `chunk_<k>.txt`: the version of the code, all settings, and the number of points rejected by each constraint.
+
+The reported sample of the paper needs one more step: keep the rows with an empty `fail` whose `chi2_acc` is at most 10 above the smallest value of the same ordering (2.47 for NO, 16.69 for IO). The limits 16 and 30 in `config/inputs.cfg` are only preliminary.
 
 ## 4. Settings and output
 
